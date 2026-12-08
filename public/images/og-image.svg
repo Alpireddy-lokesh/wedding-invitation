@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FAF7F0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F2EBDD;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C5A46D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B08F55;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGradient)"/>
+
+  <!-- Decorative border -->
+  <rect x="60" y="60" width="1080" height="510" fill="none" stroke="url(#goldGradient)" stroke-width="2" rx="20"/>
+  <rect x="80" y="80" width="1040" height="470" fill="none" stroke="url(#goldGradient)" stroke-width="1" rx="15" opacity="0.5"/>
+
+  <!-- Top ornament -->
+  <circle cx="600" cy="130" r="50" fill="none" stroke="url(#goldGradient)" stroke-width="2"/>
+  <path d="M600 100 L600 80 M580 95 L620 95" stroke="url(#goldGradient)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="600" cy="130" r="20" fill="url(#goldGradient)"/>
+  <text x="600" y="138" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#FAF7F0" text-anchor="middle">R&amp;N</text>
+
+  <!-- Main text -->
+  <text x="600" y="250" font-family="Georgia, serif" font-size="48" font-weight="300" fill="#7B2937" text-anchor="middle">You Are Cordially Invited</text>
+
+  <!-- Couple names -->
+  <text x="600" y="330" font-family="Georgia, serif" font-size="56" font-weight="500" fill="#7B2937" text-anchor="middle">Roopa &amp; Naveen</text>
+
+  <!-- Divider -->
+  <line x1="450" y1="360" x2="750" y2="360" stroke="url(#goldGradient)" stroke-width="2"/>
+  <circle cx="600" cy="360" r="8" fill="url(#goldGradient)"/>
+
+  <!-- Date -->
+  <text x="600" y="410" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#C5A46D" text-anchor="middle">Wednesday, 16 December 2026</text>
+
+  <!-- Bottom ornament -->
+  <path d="M550 530 Q570 500 590 530 Q610 560 630 530 Q650 500 670 530" fill="none" stroke="url(#goldGradient)" stroke-width="2"/>
+  <circle cx="600" cy="540" r="12" fill="url(#goldGradient)"/>
+  <path d="M600 530 L600 510 M590 520 L610 520" stroke="url(#goldGradient)" stroke-width="2" stroke-linecap="round"/>
+</svg>

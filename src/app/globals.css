@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #3E302B;
+  background: #FAF7F0;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background-color: #C5A46D;
+  color: #FAF7F0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F2EBDD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5A46D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B08F55;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #C5A46D 0%, #B08F55 50%, #E8DCC8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ornamental-border {
+  position: relative;
+}
+
+.ornamental-border::before,
+.ornamental-border::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C5A46D, transparent);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ornamental-border::before {
+  left: -80px;
+}
+
+.ornamental-border::after {
+  right: -80px;
+}
+
+.gold-divider {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C5A46D, transparent);
+  margin: 0 auto;
+}
+
+.gold-divider-short {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C5A46D, transparent);
+  margin: 0 auto;
+}
+
+.floral-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A46D' stroke-width='0.5'%3E%3Cpath d='M12 2C12 2 14 6 12 8 10 6 12 2 12 2ZM12 2C12 2 10 6 12 8 14 6 12 2 12 2Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 15V22M9 18H15'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+}
+
+.floral-corner.top-left {
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.floral-corner.top-right {
+  top: 0;
+  right: 0;
+}
+
+.floral-corner.bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.floral-corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  transform: rotate(90deg);
+}
+
+.image-frame {
+  position: relative;
+  border: 1px solid #E8DCC8;
+  box-shadow:
+    0 0 0 1px #FAF7F0,
+    0 4px 20px rgba(62, 48, 43, 0.08),
+    inset 0 0 0 1px rgba(197, 164, 109, 0.1);
+}
+
+.image-frame::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #C5A46D, transparent 50%, #C5A46D) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.btn-primary {
+  @apply relative px-8 py-3 bg-transparent border border-gold text-maroon font-medium transition-all duration-300 overflow-hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  @apply absolute inset-0 bg-gold scale-x-0 origin-left transition-transform duration-300 z-[-1];
+}
+
+.btn-primary:hover::before {
+  @apply scale-x-100;
+}
+
+.btn-primary:hover {
+  @apply text-ivory border-gold;
+}
+
+.btn-primary:focus-visible {
+  @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory;
+}
+
+.section-container {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #F2EBDD 25%, #E8DCC8 50%, #F2EBDD 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
