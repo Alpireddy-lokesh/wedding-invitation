@@ -73,7 +73,7 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
           </div>
           <div className="absolute top-6 left-6 floral-corner top-left sm:top-10 sm:left-10" />
           <div className="absolute top-6 right-6 floral-corner top-right sm:top-10 sm:right-10" />
-          <div className="absolute bottom-6 left-6 floral-corner bottom-left md:bottom-10 sm:left-10" />
+          <div className="absolute bottom-6 left-6 floral-corner bottom-left sm:bottom-10 sm:left-10" />
           <div className="absolute bottom-6 right-6 floral-corner bottom-right sm:bottom-10 sm:right-10" />
         </div>
 
@@ -82,7 +82,7 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: prefersReducedMotion ? 0.01 : 0.8, delay: 0.2, ease: 'easeOut' }}
-          className="relative z-10 w-full max-w-xs sm:max-w-md px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-center ${isMobile ? 'h-full' : ''}"
+          className={`relative z-10 w-full max-w-xs sm:max-w-md px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-center ${isMobile ? 'h-full' : ''}`}
           aria-hidden="true"
         >
           {/* Ornamental inner frame */}
@@ -96,7 +96,8 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
                 <Image
                   src="/images/photo.jpg"
                   alt={`${weddingDetails.bride.name} & ${weddingDetails.groom.name}`}
-                  className="object-cover w-full h-full"
+                  fill
+                  className="object-cover"
                   sizes="(max-width: 768px) 128px, 160px"
                   priority
                 />
@@ -168,7 +169,7 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: prefersReducedMotion ? 0.01 : 0.6, delay: 1, ease: 'easeOut' }}
-                    className="text-gold text-sm sm:text-3xl font-display font-light mb-2 sm:mb-3"
+                    className="text-gold text-sm sm:text-2xl font-display font-light mb-2 sm:mb-3"
                   >
                     You Are Cordially Invited
                   </motion.div>
@@ -279,4 +280,3 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
     </AnimatePresence>
   );
 }
-

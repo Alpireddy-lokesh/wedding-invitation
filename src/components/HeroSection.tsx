@@ -65,6 +65,8 @@ export function HeroSection() {
             src="/images/photo.jpg"
             alt={`${weddingDetails.bride.name} and ${weddingDetails.groom.name} - Wedding Photo`}
             fill
+            width={288}
+            height={288}
             className="object-cover"
             priority
             sizes="(max-width: 768px) 192px, (max-width: 1024px) 256px, 288px"
