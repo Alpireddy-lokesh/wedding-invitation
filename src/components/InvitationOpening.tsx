@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useState, useEffect, useCallback } from 'react';
 import { weddingDetails } from '@/data/wedding';
@@ -52,14 +52,14 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: prefersReducedMotion ? 0.01 : 0.5 }}
-        className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-ivory overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-label="Wedding invitation opening animation"
       >
-        {/* Background: Couple photo with overlay */}
+        {/* Background decorative elements */}
         <div className="absolute inset-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-gradient-to-br from-ivory via-champagne/40 to-ivory" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ivory via-champagne/40 to-ivory" />
           <div className="absolute inset-0 w-full h-full">
             <Image
               src="/images/photo.jpg"
@@ -71,19 +71,18 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
               loading="eager"
             />
           </div>
-          {/* Corner ornaments */}
           <div className="absolute top-6 left-6 floral-corner top-left sm:top-10 sm:left-10" />
           <div className="absolute top-6 right-6 floral-corner top-right sm:top-10 sm:right-10" />
-          <div className="absolute bottom-6 left-6 floral-corner bottom-left sm:bottom-10 sm:left-10" />
+          <div className="absolute bottom-6 left-6 floral-corner bottom-left md:bottom-10 sm:left-10" />
           <div className="absolute bottom-6 right-6 floral-corner bottom-right sm:bottom-10 sm:right-10" />
         </div>
 
-        {/* Main Invitation Card (centered box on photo background) */}
+        {/* Main Invitation Card */}
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: prefersReducedMotion ? 0.01 : 0.8, delay: 0.2, ease: 'easeOut' }}
-          className={`relative z-10 w-full max-w-xs sm:max-w-md px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-center ${isMobile ? 'h-full' : ''}`}
+          className="relative z-10 w-full max-w-xs sm:max-w-md px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-center ${isMobile ? 'h-full' : ''}"
           aria-hidden="true"
         >
           {/* Ornamental inner frame */}
@@ -91,13 +90,29 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
             <div className="absolute inset-0 border border-gold/40 rounded-2xl sm:rounded-xl pointer-events-none" />
             <div className="absolute inset-3 border border-gold/20 rounded-xl sm:rounded-lg pointer-events-none" />
 
+            {/* Couple photo in circle at top */}
+            <div className="relative mb-4 sm:mb-6 z-10">
+              <div className="w-32 sm:w-40 h-32 sm:h-40 rounded-full border-4 border-gold/40 shadow-xl overflow-hidden bg-champagne/30">
+                <Image
+                  src="/images/photo.jpg"
+                  alt={`${weddingDetails.bride.name} & ${weddingDetails.groom.name}`}
+                  className="object-cover w-full h-full"
+                  sizes="(max-width: 768px) 128px, 160px"
+                  priority
+                />
+              </div>
+              <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-full bg-gold border-2 border-ivory flex items-center justify-center shadow-lg">
+                <span className="text-[10px] sm:text-xs font-bold text-ivory">&</span>
+              </div>
+            </div>
+
             {/* Top decorative heart */}
             <div className="mb-6 sm:mb-8 z-10">
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 animate={{ scale: 1, rotate: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0.01 : 1, delay: 0.4, ease: 'easeOut' }}
-                className={`w-14 sm:w-16 h-14 sm:h-16 rounded-full border-2 border-gold/30 flex items-center justify-center bg-ivory/90 backdrop-blur-sm shadow-lg`}
+                transition={{ duration: prefersReducedMotion ? 0.01 : 1, delay: 0.7, ease: 'easeOut' }}
+                className="w-12 sm:w-14 h-12 sm:h-14 rounded-full border-2 border-gold/30 flex items-center justify-center bg-ivory/90 backdrop-blur-sm shadow-lg"
               >
                 {HeartIcon}
               </motion.div>
@@ -116,7 +131,7 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
               onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !envelopeOpened) handleOpen(); }}
             >
               {/* Envelope Back */}
-              <div className={`relative w-full aspect-[4/3] max-h-[300px] sm:max-h-[380px] bg-gradient-to-br from-champagne to-ivory border border-gold/40 rounded-xl shadow-2xl overflow-hidden z-20`}>
+              <div className={`relative w-full aspect-[4/3] max-h-[280px] sm:max-h-[360px] bg-gradient-to-br from-champagne to-ivory border border-gold/40 rounded-xl shadow-2xl overflow-hidden z-20`}>
                 {/* Envelope flap */}
                 <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-ivory to-champagne border-b border-gold/20 clip-path-[polygon(0_0,100%_0,50%_100%,0_100%)]" />
                 {/* Envelope body */}
@@ -127,10 +142,10 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
                   initial={{ scale: 0, rotate: -45 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ duration: prefersReducedMotion ? 0.01 : 0.8, delay: 0.6, ease: 'easeOut' }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-18 sm:w-22 h-18 sm:h-22 rounded-full border-2 border-gold flex items-center justify-center bg-ivory/95 backdrop-blur shadow-lg z-30"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 sm:w-20 h-16 sm:h-20 rounded-full border-2 border-gold flex items-center justify-center bg-ivory/95 backdrop-blur shadow-lg z-30"
                   aria-hidden="true"
                 >
-                  <span className="font-display text-sm sm:text-xl font-bold text-gold z-10">
+                  <span className="font-display text-sm sm:text-lg font-bold text-gold z-10">
                     {weddingDetails.bride.name.charAt(0)}&{weddingDetails.groom.name.charAt(0)}
                   </span>
                 </motion.div>
@@ -143,12 +158,12 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
                 initial={{ opacity: 0, scale: 0.95, rotateX: 180 }}
                 animate={envelopeOpened ? { opacity: 1, scale: 1, rotateX: 0 } : { opacity: 0, scale: 0.95, rotateX: 180 }}
                 transition={{ duration: prefersReducedMotion ? 0.01 : 0.8, delay: 0.5, ease: 'easeOut' }}
-                className={`absolute inset-0 w-full aspect-[4/3] max-h-[300px] sm:max-h-[380px] bg-gradient-to-br from-ivory to-champagne border border-gold/40 rounded-xl shadow-2xl overflow-hidden backface-hidden z-10`}
+                className="absolute inset-0 w-full aspect-[4/3] max-h-[280px] sm:max-h-[360px] bg-gradient-to-br from-ivory to-champagne border border-gold/40 rounded-xl shadow-2xl overflow-hidden backface-hidden z-10"
                 style={{ transformStyle: 'preserve-3d' }}
                 aria-hidden="true"
               >
                 <div className="absolute inset-4 border border-gold/20 rounded-lg pointer-events-none z-10" />
-                <div className="absolute inset-6 flex flex-col items-center justify-center text-center p-3 sm:p-4 z-10">
+                <div className="absolute inset-6 flex flex-col items-center justify-center text-center p-2 sm:p-3 z-10">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -161,7 +176,7 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: prefersReducedMotion ? 0.01 : 0.6, delay: 1.2, ease: 'easeOut' }}
-                    className={`w-14 sm:w-16 h-14 sm:h-16 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-2 sm:mb-3 bg-ivory/90`}
+                    className="w-12 sm:w-14 h-12 sm:h-14 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-2 sm:mb-3 bg-ivory/90"
                   >
                     {HeartIcon}
                   </motion.div>
@@ -169,7 +184,7 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: prefersReducedMotion ? 0.01 : 0.6, delay: 1.4, ease: 'easeOut' }}
-                    className={`font-display text-sm sm:text-2xl font-medium text-maroon leading-tight`}
+                    className="font-display text-sm sm:text-lg font-medium text-maroon leading-tight"
                   >
                     {weddingDetails.bride.name} & {weddingDetails.groom.name}
                   </motion.div>
@@ -265,4 +280,3 @@ export function InvitationOpening({ onComplete, isOpen }: InvitationOpeningProps
   );
 }
 
-import { AnimatePresence } from 'framer-motion';
