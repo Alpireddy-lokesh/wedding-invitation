@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { weddingDetails } from '@/data/wedding';
 import { formatWeddingDate, formatWeddingTime, getFullVenueAddress } from '@/data/wedding';
 
@@ -123,9 +124,7 @@ export function VenueSection() {
                 {/* Arrow indicator for clickable card */}
                 <div className="mt-6 sm:mt-8 flex items-center justify-center text-gold/40 group-hover:text-gold transition-colors">
                   <span className="text-gold/60 text-xs font-medium tracking-widest">Tap to open in Google Maps</span>
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                  <ArrowRight className="w-4 h-4 ml-1 text-gold group-hover:text-gold transition-colors" />
                 </div>
               </div>
             </div>

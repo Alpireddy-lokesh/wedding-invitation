@@ -167,8 +167,6 @@ export function PhotoGallery() {
                 src={galleryImages[selectedIndex].src}
                 alt={galleryImages[selectedIndex].alt}
                 fill
-                width={1200}
-                height={900}
                 className="object-contain rounded-xl"
                 sizes="90vw"
                 priority

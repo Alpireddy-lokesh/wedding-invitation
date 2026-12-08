@@ -90,8 +90,8 @@ export const weddingDetails: WeddingDetails = {
 
   invitationMessage: {
     opening: "Srirasthu! Shubhamasthu!! Avighnamasthu!!!",
-    body: "We solicit your gracious presence with family and friends on the auspicious occasion of the marriage of our eldest daughter, Roopa, with Naveen, eldest son of Mrs. and Mr. Jorriga Rama and Venkatesham, residents of Venkataraopet, Sircilla.\n\nThe auspicious wedding ceremony (Sumuhurtham) will take place on Wednesday, 16th December 2026, at 11:45 AM, under Shathabisha Nakshatram and Abhijith Lagnam.",
-    closing: "Mrs. Alpireddy Pushpalatha and Mr. Alpireddy Raghu, Nizamabad.\n\nWith best compliments from relatives, friends and well-wishers.\n\n\"Hey all, come and join us for our Roopa's marriage!\"",
+    body: "We solicit your gracious presence with family and friends on the auspicious occasion of the marriage of our eldest daughter, Roopa, with Naveen, eldest son of Jorriga Rama Venkatesham, residents of Venkataraopet, Sircilla.\n\nThe auspicious wedding ceremony (Sumuhurtham) will take place on Wednesday, 16th December 2026, at 11:45 AM, under Shathabisha Nakshatram and Abhijith Lagnam.",
+    closing: "Alpireddy Pushpalatha Raghu, Nizamabad.\n\nWith best compliments from relatives, friends and well-wishers.\n\n\"Hey all, come and join us for our Roopa's marriage!\"",
   },
 
   hashtag: "#RoopaNaveenWedding",

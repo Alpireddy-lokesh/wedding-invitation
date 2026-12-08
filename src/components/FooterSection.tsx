@@ -23,7 +23,7 @@ export function FooterSection() {
             Wedding Celebration &bull; {new Date(weddingDetails.weddingDate).getFullYear()}
           </p>
           <p className="text-[10px] sm:text-xs text-brown/50">
-            Made with love for our special day
+            Made with love for our special day -Lokesh
           </p>
         </motion.div>
       </div>
